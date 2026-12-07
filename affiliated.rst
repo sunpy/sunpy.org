@@ -176,6 +176,17 @@ Current packages
 
        Version reviewed: `v2.1.0 <https://gitlab.gwdg.de/hoelken/spectroflat/-/releases/2.1.0>`__.
 
+   * - **pycfit**
+     - pycfit is Python-based GUI for interactive analysis of raster data from solar imaging spectrographs.
+
+       `Documentation <https://git.sciencecloud.nasa.gov/solo/pycfit/-/blob/727acf59764d6816676cb1909692798b853a12f6/README.md>`__, `Source code <https://git.sciencecloud.nasa.gov/solo/pycfit>`__
+
+       **Maintainer**: `Ayris Narock`_
+
+       |package_general| |integration_full| |docs_some| |tests_good| |duplication_none| |community_good| |dev_stable|
+
+       Version reviewed: `v1.1.1 <https://git.sciencecloud.nasa.gov/solo/pycfit/-/tags/v1.1.1>`__.
+
 .. _Steven Christe: https://github.com/ehsteve
 .. _Daniel Ryan: https://github.com/danryanirish
 .. _David Pérez-Suárez: https://github.com/dpshelio
@@ -192,6 +203,7 @@ Current packages
 .. _Jonathan Slavin: https://github.com/jslavin
 .. _Warwick-Solar: https://github.com/Warwick-Solar
 .. _Johannes Hölken: https://github.com/johoelken
+.. _Ayris Narock: https://github.com/AyrisA
 
 Provisional packages
 --------------------
