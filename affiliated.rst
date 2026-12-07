@@ -196,7 +196,7 @@ Current packages
 
        |package_general| |integration_full| |docs_some| |tests_good| |duplication_none| |community_good| |dev_stable|
 
-       Version reviewed: `v1.1.1 <https://git.sciencecloud.nasa.gov/solo/pycfit/-/tags/v1.1.1>`
+       Version reviewed: `v1.1.1 <https://git.sciencecloud.nasa.gov/solo/pycfit/-/tags/v1.1.1>`__.
 
 .. _Steven Christe: https://github.com/ehsteve
 .. _Daniel Ryan: https://github.com/danryanirish
