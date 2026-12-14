@@ -123,6 +123,14 @@ urlretrieve(
 # These links have anchors that linkcheck does not like
 linkcheck_ignore = [
     "https://app.element.io/#/room/#sunpy:openastronomy.org",
+    # These sites do not like scraping of their URLs
+    r"https://(?:[a-z0-9-]+\.)*medium\.com/.*",
+    r"https://stackoverflow.com/.*",
+    r"https://ui.adsabs.harvard.edu/.*",
+    # This page no longer exists and has no alternative.
+    "https://solar.nro.nao.ac.jp/norh/archive.html",
+    # The SSL certificate of this site seems to be expired.
+    "https://www.helio-vo.eu/",
 ]
 linkcheck_anchors_ignore = [
     r"/projects\?project=develop_sunkit-image",
