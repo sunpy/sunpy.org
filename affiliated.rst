@@ -186,6 +186,17 @@ Current packages
        |package_general| |integration_full| |docs_some| |tests_good| |duplication_none| |community_good| |dev_stable|
 
        Version reviewed: `v1.1.1 <https://git.sciencecloud.nasa.gov/solo/pycfit/-/tags/v1.1.1>`__.
+       
+   * - **ECLIPSE**
+     - ECLIPSE is a Python package for forward modeling observations from the EUV spectrograph EUVST on SOLAR-C and Hinode/EIS from an MHD simulation, a DEM or another code's spectra
+
+       `Documentation <https://solarc-eclipse.readthedocs.io/>`__, `Source code <https://github.com/jamesmckevitt/eclipse>`__
+
+       **Maintainer**: `James McKevitt`_
+
+       |package_specialized| |integration_full| |docs_extensive| |tests_good| |duplication_none| |community_good| |dev_stc|
+
+       Version reviewed: `v0.16.2 <https://github.com/jamesmckevitt/eclipse/releases/tag/v0.16.2>`__.
 
 .. _Steven Christe: https://github.com/ehsteve
 .. _Daniel Ryan: https://github.com/danryanirish
@@ -204,6 +215,7 @@ Current packages
 .. _Warwick-Solar: https://github.com/Warwick-Solar
 .. _Johannes Hölken: https://github.com/johoelken
 .. _Ayris Narock: https://github.com/AyrisA
+.. _James McKevitt: https://github.com/jamesmckevitt
 
 Provisional packages
 --------------------
