@@ -62,7 +62,7 @@ aia.plot()
 
 **Less code to look after.**
 We had two versions of many of the same things, such as reprojecting and arithmetic.
-Now we can write, test and fix them once.
+Now we can maintain this code in one place and all users benefit.
 
 **A shared way of working.**
 Maps and cubes now share many of the same methods.
