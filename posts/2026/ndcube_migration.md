@@ -25,7 +25,7 @@ A [major redesign](../2021/2021-10-29_sunpy_31_ndcube_20.rst) followed in 2021, 
 Packages such as `dkist`, `irispy-lmsal` and `sunraster` now use it.
 
 In `sunpy` 8.1, we have brought the two together: `Map` is now built on `NDCube`.
-This gives maps new features straight away, and means that future improvements to these shared tools can benefit both maps and cubes.
+This gives `Map` some new features, and means that future improvements to these shared tools can benefit both maps and cubes.
 In the longer term, we hope it will make it easier to work with images and multi-dimensional data together.
 
 This is a big change to how `Map` works inside, but we have tried to keep the effect on users small.
