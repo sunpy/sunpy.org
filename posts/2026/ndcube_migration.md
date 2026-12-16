@@ -22,7 +22,7 @@ At the same time, the SunPy project was also developing [`ndcube`](https://docs.
 For example, this could be a series of images in time, or a spectrum at every point in an image, where the WCS also describes an additional time or wavelength axis, respectively.
 The [first version of `ndcube`](../2018/2018-02-25-ndcube.rst) was released in 2018 for data with a FITS WCS.
 A [major redesign](../2021/2021-10-29_sunpy_31_ndcube_20.rst) followed in 2021, which moved it to the shared [Python interface for WCS](https://zenodo.org/record/1188875) (known as APE 14), so that it could work with other types of WCS too.
-Packages such as `dkist`, `irispy-lmsal` and `sunraster` now use it.
+Packages such as `dkist`, `irispy-lmsal`, `sunraster` and Astropy's `specutils` now use it.
 
 In `sunpy` 8.1, we have brought the two together: `Map` is now built on `NDCube`.
 This gives `Map` some new features, and means that future improvements to these shared tools can benefit both maps and cubes.
