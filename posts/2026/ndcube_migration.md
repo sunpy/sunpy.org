@@ -46,9 +46,9 @@ Now we can maintain this code in one place and all users benefit.
 
 Maps and cubes also now share many of the same methods.
 For example, `crop` works on both.
-This means that functions which accept a NDCube object should now also accept a Map.
+This means that functions which accept an NDCube object should now also accept a Map.
 
-It also means that `Map` gets tools that `NDCube` already had, without us having to write them again.
+`Map` also gets tools that `NDCube` already had, without us having to write them again.
 For example, you can now slice a map, just like a NumPy array:
 
 ```python
@@ -60,7 +60,8 @@ cutout = aia[260:460, 680:880]  # rows, then columns
 ```
 
 The new map knows where it is on the Sun, so it still plots correctly.
-As with a NumPy array, the slice shares its data with the original map, so use `copy.deepcopy(cutout)` if you want to change one without changing the other.
+As with a NumPy array, the slice shares its data with the original map, so changing one changes the other.
+Use Python's `copy.deepcopy(cutout)` if you want an independent map.
 
 You can crop a map around any number of points, which gives you the smallest rectangle of pixels that contains all of them:
 
@@ -75,6 +76,7 @@ cropped = aia.crop(*points)
 This is a little different from `submap`, which is still there too.
 `submap` takes two points as the opposite corners of a rectangle on the sky, and makes sure that the whole rectangle is included, while `crop` only looks at the points you give it.
 With the same two points they give the same result on most maps, but they can differ if the map is rotated.
+`crop` also shares its data with the original map, like a slice, while `submap` makes a copy by default.
 The documentation has [a guide to when to use each one](https://docs.sunpy.org/en/stable/topic_guide/data/submap_vs_crop.html).
 
 You can convert the units of the data:
@@ -103,7 +105,7 @@ The documentation has [a table of what each one does](https://docs.sunpy.org/en/
 ## What does this mean for me?
 
 If you use `sunpy` for your science, you get new tools, and most of your code should keep working.
-Many of the changes only give a warning, so your code will still run and you can update it when you have time.
+Many of the changes only give a warning, so you can update your code when you have time, but a few can change your results without one.
 We suggest reading the list below, especially the part about `map.wcs`.
 
 If you work with multi-dimensional data, maps and cubes now have more in common, so what you know about one will often help you with the other.
@@ -120,15 +122,47 @@ We've worked hard to keep this list short, and most of the changes have a simple
 
 ### These can change your results without an error
 
+The most important one is that `map.wcs` now keeps the units of the map's metadata, usually arcseconds, instead of converting to degrees.
+If you use raw numbers from the WCS, check your code:
+
+```python
+aia.wcs.wcs.cdelt[0]  # 8.0: 0.000667 (degrees), 8.1: 2.40 (arcseconds)
+aia.scale[0]  # 2.40 arcsec / pix in both
+```
+
+This also affects `pixel_to_world_values` and plotting with `ax.get_transform("world")`.
+Code that uses `SkyCoord` is not affected.
+
+`superpixel` now gives different, correct results for functions such as `np.median` and `np.std`, and for `np.mean` if the map has a mask.
+The default, `np.sum`, has not changed.
+
+Arithmetic such as `aia * 2` now keeps the mask and uncertainty, which used to be dropped.
+
 ### These will give you an error or a warning
+
+- `submap` now gives an error if the region is completely outside the map, instead of returning an empty map.
+- `map.pixel_to_world` and `map.world_to_pixel` are deprecated. Use the same methods on `map.wcs`, which use plain numbers for pixels.
+- `map.min`, `max`, `mean`, `std`, `dtype` and `ndim` are deprecated. Use `map.data` instead, with `np.nanmin` and similar functions for the statistics.
+- `map.dimensions` is deprecated. Use `map.shape`, but note that the order is different (see below).
+- `AIAMap(data, header)` is deprecated. Use `sunpy.map.Map(data, header)`, which has not changed.
+
+If you write your own map classes, there are a few more changes to know about, which are listed in the [changelog](https://docs.sunpy.org/en/stable/whatsnew/changelog.html).
 
 ### Watch out for the order of x and y
 
+The new tools from `NDCube` use array order, `(rows, columns)`, like NumPy.
+The older `Map` methods still use `(x, y)`.
+
+| `(rows, columns)`                | `(x, y)`                                          |
+| -------------------------------- | ------------------------------------------------- |
+| slicing, `map.shape` and `rebin` | `superpixel`, `resample` and `submap` with pixels |
+
+Be careful with `rebin`, as it uses `(rows, columns)` even if you give it values in `u.pix`.
+
 ## What's next?
 
-This is the start of bringing maps and cubes closer together.
-Solar data often has more than two dimensions, and in the longer term we hope this will make it easier to work with images and multi-dimensional data together.
-Features we are planning include being able to make a Map from a slice of an NDCube and improving the interface of NDCube to bring it closer in usability to Map.
+Solar data often has more than two dimensions, and we want to make it easier to work with images and multi-dimensional data together.
+We are planning to make it possible to create a Map from a slice of an NDCube, and to make NDCube as easy to use as Map.
 
 ## Tell us what you think
 
