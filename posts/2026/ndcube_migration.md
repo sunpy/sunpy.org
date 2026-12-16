@@ -135,7 +135,8 @@ We suggest reading the list below, especially the part about `map.wcs`.
 
 If you work with multi-dimensional data, maps and cubes now have more in common, so what you know about one will often help you with the other.
 
-If you maintain a package that uses `Map`, please test it with 8.1 and let us know how it goes!
+If you use `Map`, please test your code with 8.1 and let us know how it goes!
+The more feedback we get the better we can make Map and NDCube for everyone.
 There are some notes for you [below](#if-you-write-your-own-map-classes).
 
 Just note that we'll continue to support 8.0 with bugfixes and dependency updates for at least the next 6 months, and longer if needed.
