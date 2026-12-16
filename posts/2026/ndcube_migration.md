@@ -19,7 +19,7 @@ Until now, `Map` was built directly on [`NDData`](https://docs.astropy.org/en/st
 The SunPy project wrote and maintained those tools itself, as part of `Map`.
 
 At the same time, the SunPy project was also developing [`ndcube`](https://docs.sunpy.org/projects/ndcube/), a package for data with any number of dimensions and a WCS that describes them.
-For example, this could be a series of images over time, or a spectrum at every point in an image, where the WCS also describes the time or wavelength.
+For example, this could be a series of images in time, or a spectrum at every point in an image, where the WCS also describes an additional time or wavelength axis, respectively.
 The [first version of `ndcube`](../2018/2018-02-25-ndcube.rst) was released in 2018 for data with a FITS WCS.
 A [major redesign](../2021/2021-10-29_sunpy_31_ndcube_20.rst) followed in 2021, which moved it to the shared [Python interface for WCS](https://zenodo.org/record/1188875) (known as APE 14), so that it could work with other types of WCS too.
 Packages such as `dkist`, `irispy-lmsal` and `sunraster` now use it.
