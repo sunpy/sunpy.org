@@ -70,7 +70,8 @@ For example, `crop` works on both.
 
 **A better base for the future.**
 Solar data often has more than two dimensions.
-With maps and cubes sharing the same base, we hope to make it easier to move between them.
+With maps and cubes sharing the same base, we plan to continue to make it easier to move between them.
+Features we are planning include being able to make a Map from a slice of an NDCube and improving the interface of NDCube to bring it closer in usability to Map.
 
 ** need to add more
 
