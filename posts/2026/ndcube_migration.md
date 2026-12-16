@@ -126,8 +126,8 @@ The most important one is that `map.wcs` now keeps the units of the map's metada
 This affects code that uses raw numbers from the WCS, such as `map.wcs.wcs.cdelt` or `map.wcs.pixel_to_world_values`, and plotting with `ax.get_transform("world")`.
 Code that uses `SkyCoord` is not affected.
 
-`superpixel` now gives different, correct results for functions such as `np.median` and `np.std`, and for `np.mean` if the map has a mask.
-The default, `np.sum`, has not changed.
+`superpixel` now applies its function to all the pixels in each block at once, rather than along one axis and then the other.
+This corrects the results for functions such as `np.std` and `np.median`, but the default, `np.sum`, is unchanged.
 
 Arithmetic such as `aia * 2` now keeps the mask and uncertainty, which used to be dropped.
 
