@@ -139,8 +139,6 @@ Arithmetic such as `aia * 2` now keeps the mask and uncertainty, which used to b
 - `map.dimensions` is deprecated. Use `map.shape`, but note that the order is different (see below).
 - `AIAMap(data, header)` is deprecated. Use `sunpy.map.Map(data, header)`, which has not changed.
 
-If you write your own map classes, there are a few more changes to know about, which are listed in the [changelog](https://docs.sunpy.org/en/stable/whatsnew/changelog.html).
-
 ### Pixel ordering
 
 The new tools from `NDCube` use array order, `(rows, columns)`, like NumPy.
