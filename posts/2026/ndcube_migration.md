@@ -166,4 +166,4 @@ You can read more in [What's New in sunpy 8.1](https://docs.sunpy.org/en/stable/
 
 ## Thank you
 
-A huge thank you to Alasdair Wilson, Stuart Mumford, Shane Maloney, Laura Hayes, and everyone else who wrote, reviewed and tested this.
+A huge thank you to Alasdair Wilson, Stuart Mumford, Shane Maloney, Laura Hayes, Will Barnes, and everyone else who wrote, reviewed and tested this.
