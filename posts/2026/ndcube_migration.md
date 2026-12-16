@@ -9,7 +9,8 @@ tags: sunpy, ndcube, map
 # The What, Why, and How of moving SunPy Map to NDCube
 
 `Map` is one of the most important parts of the `sunpy` core package.
-It holds a two-dimensional image of the Sun together with its metadata, such as when the image was taken, which instrument took it, and where the instrument was pointing.
+It holds an array representing an observation of the Sun in two spatial dimensions together with its metadata.
+These metadata include, but are not limited to, the date the observation was made, which instrument made the observation, and where the instrument was pointing.
 From this metadata, `Map` builds a World Coordinate System (WCS), which links each pixel in the image to a position on the sky.
 The WCS is what lets you plot, crop, rotate and reproject images from many different instruments, all in the same way.
 
