@@ -138,7 +138,8 @@ If you work with multi-dimensional data, maps and cubes now have more in common,
 If you maintain a package that uses `Map`, please test it with 8.1 and let us know how it goes!
 There are some notes for you [below](#if-you-write-your-own-map-classes).
 
-Just note that we'll continue to support 8.0.
+Just note that we'll continue to support 8.0 with bugfixes and dependency updates for at least the next 6 months, and longer if needed.
+If you don't want to upgrade yet, but run into a bug on 8.0 please let us know!
 
 ## What might break?
 
