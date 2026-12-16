@@ -114,7 +114,7 @@ hmi = sunpy.map.Map(HMI_LOS_IMAGE)
 hmi_tesla = hmi.to(u.T)  # gauss to tesla
 ```
 
-You can **update the coordinates** of a map, and its metadata is updated to match:
+You can **update the WCS** of a map, and its metadata is updated to match:
 
 ```python
 new_wcs = aia.wcs.deepcopy()
