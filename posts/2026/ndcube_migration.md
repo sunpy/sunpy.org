@@ -67,6 +67,7 @@ Now we can maintain this code in one place and all users benefit.
 **A shared way of working.**
 Maps and cubes now share many of the same methods.
 For example, `crop` works on both.
+This means that functions which accept a NDCube object should now also accept a Map.
 
 **A better base for the future.**
 Solar data often has more than two dimensions.
