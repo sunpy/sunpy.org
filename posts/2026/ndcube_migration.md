@@ -123,14 +123,7 @@ We've worked hard to keep this list short, and most of the changes have a simple
 ### These can change your results without an error
 
 The most important one is that `map.wcs` now keeps the units of the map's metadata, usually arcseconds, instead of converting to degrees.
-If you use raw numbers from the WCS, check your code:
-
-```python
-aia.wcs.wcs.cdelt[0]  # 8.0: 0.000667 (degrees), 8.1: 2.40 (arcseconds)
-aia.scale[0]  # 2.40 arcsec / pix in both
-```
-
-This also affects `pixel_to_world_values` and plotting with `ax.get_transform("world")`.
+This affects code that uses raw numbers from the WCS, such as `map.wcs.wcs.cdelt` or `map.wcs.pixel_to_world_values`, and plotting with `ax.get_transform("world")`.
 Code that uses `SkyCoord` is not affected.
 
 `superpixel` now gives different, correct results for functions such as `np.median` and `np.std`, and for `np.mean` if the map has a mask.
@@ -148,7 +141,7 @@ Arithmetic such as `aia * 2` now keeps the mask and uncertainty, which used to b
 
 If you write your own map classes, there are a few more changes to know about, which are listed in the [changelog](https://docs.sunpy.org/en/stable/whatsnew/changelog.html).
 
-### Watch out for the order of x and y
+### Pixel ordering
 
 The new tools from `NDCube` use array order, `(rows, columns)`, like NumPy.
 The older `Map` methods still use `(x, y)`.
