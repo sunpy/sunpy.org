@@ -123,7 +123,9 @@ aia_shifted = sunpy.map.Map(AIA_171_IMAGE)
 aia_shifted.wcs = new_wcs
 ```
 
-And maps are better at keeping their masks and uncertainties.
+More methods and operations on Map now propagate the masks and uncertainties.
+
+**Link to table in docs**
 
 ## What does this mean for me?
 
