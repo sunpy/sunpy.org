@@ -186,7 +186,7 @@ Current packages
        |package_general| |integration_full| |docs_some| |tests_good| |duplication_none| |community_good| |dev_stable|
 
        Version reviewed: `v1.1.1 <https://git.sciencecloud.nasa.gov/solo/pycfit/-/tags/v1.1.1>`__.
-       
+
    * - **ECLIPSE**
      - ECLIPSE is a Python package for forward modeling observations from the EUV spectrograph EUVST on SOLAR-C and Hinode/EIS from an MHD simulation, a DEM or another code's spectra
 
