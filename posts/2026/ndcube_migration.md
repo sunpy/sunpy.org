@@ -160,6 +160,6 @@ We are planning to make it possible to create a Map from a slice of an NDCube, a
 We'd really love to hear how you get on.
 If you have an idea, or find something that doesn't work, please [open an issue](https://github.com/sunpy/sunpy/issues) or come and [chat to us](https://sunpy.org/chat.html).
 
-You can read more in [What's New in sunpy 8.1](https://docs.sunpy.org/en/stable/whatsnew/8.1.html).
+You can read more in [What's New in sunpy 8.1](https://docs.sunpy.org/en/latest/whatsnew/8.1.html).
 
 A huge thank you to Alasdair Wilson, Stuart Mumford, Shane Maloney, Laura Hayes, Will Barnes, and everyone else who wrote, reviewed and tested this.
